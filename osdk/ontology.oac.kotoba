@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-9411-tha-fti
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.thaftiassociationcompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-9411-tha-fti")
+  (:iri-base "https://itonami.cloud/ns/tha-fti-association-compliance#")
+
+  (class :tha-fti-association-compliance/IndustryAssociation
+    (:extends [:kotoba/Resource])
+    (:implements [:tha-fti-association-compliance/DomainGovernedArtifact])
+    (:primary-key :tha-fti-association-compliance/entityId)
+    (:required [:tha-fti-association-compliance/entityId :tha-fti-association-compliance/officialName :tha-fti-association-compliance/romajiName :tha-fti-association-compliance/isicCode :tha-fti-association-compliance/iso3166Code :tha-fti-association-compliance/foundingDate :tha-fti-association-compliance/membershipCount])
+    (:invariant "A MemberOrganization must hold exactly one active membership tier within an IndustryAssociation at any point in time.")
+    (:meaning "governs"))
+
+  (class :tha-fti-association-compliance/RegulatoryRule
+    (:extends [:kotoba/Resource])
+    (:implements [:tha-fti-association-compliance/DomainGovernedArtifact])
+    (:primary-key :tha-fti-association-compliance/entityId)
+    (:required [:tha-fti-association-compliance/entityId :tha-fti-association-compliance/ruleCode :tha-fti-association-compliance/ruleTitle :tha-fti-association-compliance/ruleCategory :tha-fti-association-compliance/effectiveDate :tha-fti-association-compliance/revisionCount :tha-fti-association-compliance/isEnforced])
+    (:invariant "Every RegulatoryRule must have at least one CitationEvidence with verificationStatus equal to 'verified' before publication.")
+    (:meaning "validates"))
+
+  (class :tha-fti-association-compliance/MemberOrganization
+    (:extends [:kotoba/Resource])
+    (:implements [:tha-fti-association-compliance/DomainGovernedArtifact])
+    (:primary-key :tha-fti-association-compliance/entityId)
+    (:required [:tha-fti-association-compliance/entityId :tha-fti-association-compliance/memberName :tha-fti-association-compliance/membershipTier :tha-fti-association-compliance/joinDate :tha-fti-association-compliance/annualDues :tha-fti-association-compliance/complianceStatus])
+    (:invariant "A ComplianceObligation cannot be marked isFulfilled=true unless its deadlineDate has not yet passed or an extension has been recorded.")
+    (:meaning "enforces"))
+
+  (class :tha-fti-association-compliance/CitationEvidence
+    (:extends [:kotoba/Resource])
+    (:implements [:tha-fti-association-compliance/DomainGovernedArtifact])
+    (:primary-key :tha-fti-association-compliance/entityId)
+    (:required [:tha-fti-association-compliance/entityId :tha-fti-association-compliance/sourceUrl :tha-fti-association-compliance/sourceDomain :tha-fti-association-compliance/retrievalDate :tha-fti-association-compliance/verificationStatus :tha-fti-association-compliance/confidenceScore])
+    (:invariant "AuditLedgerEntry records are append-only; once written, no property may be modified or deleted.")
+    (:meaning "preserves"))
+
+  (class :tha-fti-association-compliance/ComplianceObligation
+    (:extends [:kotoba/Resource])
+    (:implements [:tha-fti-association-compliance/DomainGovernedArtifact])
+    (:primary-key :tha-fti-association-compliance/entityId)
+    (:required [:tha-fti-association-compliance/entityId :tha-fti-association-compliance/obligationCode :tha-fti-association-compliance/obligationDescription :tha-fti-association-compliance/deadlineDate :tha-fti-association-compliance/penaltyAmount :tha-fti-association-compliance/isFulfilled])
+    (:invariant "An IndustryAssociation's isicCode must be a valid four-digit ISIC code within the 9411 range for business-association activities.")
+    (:meaning "classifies"))
+
+  (class :tha-fti-association-compliance/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:tha-fti-association-compliance/DomainGovernedArtifact])
+    (:primary-key :tha-fti-association-compliance/entityId)
+    (:required [:tha-fti-association-compliance/entityId :tha-fti-association-compliance/eventTimestamp :tha-fti-association-compliance/actorId :tha-fti-association-compliance/changeType :tha-fti-association-compliance/previousStateHash :tha-fti-association-compliance/currentStateHash])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit record documenting a change or verification event in the association catalog."))
+
+  (relation :tha-fti-association-compliance/associationPublishesRule
+    (:from :tha-fti-association-compliance/IndustryAssociation)
+    (:to :tha-fti-association-compliance/RegulatoryRule)
+    (:foreign-key :tha-fti-association-compliance/entityId))
+
+  (relation :tha-fti-association-compliance/associationHasMember
+    (:from :tha-fti-association-compliance/IndustryAssociation)
+    (:to :tha-fti-association-compliance/MemberOrganization)
+    (:foreign-key :tha-fti-association-compliance/entityId))
+
+  (relation :tha-fti-association-compliance/ruleImposesObligation
+    (:from :tha-fti-association-compliance/RegulatoryRule)
+    (:to :tha-fti-association-compliance/ComplianceObligation)
+    (:foreign-key :tha-fti-association-compliance/entityId))
+
+  (relation :tha-fti-association-compliance/memberSubjectToObligation
+    (:from :tha-fti-association-compliance/MemberOrganization)
+    (:to :tha-fti-association-compliance/ComplianceObligation)
+    (:foreign-key :tha-fti-association-compliance/entityId))
+
+  (relation :tha-fti-association-compliance/ruleCitedByEvidence
+    (:from :tha-fti-association-compliance/RegulatoryRule)
+    (:to :tha-fti-association-compliance/CitationEvidence)
+    (:foreign-key :tha-fti-association-compliance/entityId))
+
+  (action :tha-fti-association-compliance/register-industry-association
+    (:target :tha-fti-association-compliance/IndustryAssociation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new industry association record in the catalog with ISIC and ISO 3166 classification."))
+
+  (action :tha-fti-association-compliance/publish-regulatory-rule
+    (:target :tha-fti-association-compliance/RegulatoryRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publish a new self-regulatory rule under an industry association with effective date and category."))
+
+  (action :tha-fti-association-compliance/enroll-member-organization
+    (:target :tha-fti-association-compliance/MemberOrganization)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enroll a business entity as a member of an industry association at a specified membership tier."))
+
+  (action :tha-fti-association-compliance/verify-citation-evidence
+    (:target :tha-fti-association-compliance/CitationEvidence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a citation record as verified after confirming the source domain and content match."))
+
+  (action :tha-fti-association-compliance/fulfill-compliance-obligation
+    (:target :tha-fti-association-compliance/ComplianceObligation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record that a member organization has satisfied a specific compliance obligation."))
+
+  (action :tha-fti-association-compliance/append-audit-ledger-entry
+    (:target :tha-fti-association-compliance/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable audit entry documenting a state change with previous and current hashes."))
+
+)
