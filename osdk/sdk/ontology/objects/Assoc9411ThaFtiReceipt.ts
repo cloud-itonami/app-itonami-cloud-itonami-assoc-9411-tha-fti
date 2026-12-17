@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RegulatoryRule } from './RegulatoryRule.js';
+import type { Assoc9411ThaFtiSchemeEntry } from './Assoc9411ThaFtiSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CitationEvidence {
+export namespace Assoc9411ThaFtiReceipt {
   export type PropertyKeys =
-    | 'confidenceScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'retrievalDate'
-    | 'sourceDomain'
-    | 'sourceUrl'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verificationStatus';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly citedRule: $SingleLinkAccessor<RegulatoryRule>;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc9411ThaFtiSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace CitationEvidence {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,21 +70,39 @@ export namespace CitationEvidence {
     /**
      *   property status: active
      *
-     *   display name: 'RetrievalDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly retrievalDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceDomain'
+     *   display name: 'ReceiptId'
      */
-    readonly sourceDomain: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SourceUrl'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceUrl: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,41 +118,41 @@ export namespace CitationEvidence {
     /**
      *   property status: active
      *
-     *   display name: 'VerificationStatus'
+     *   display name: 'VerifiedAt'
      */
-    readonly verificationStatus: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CitationEvidence, CitationEvidence.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc9411ThaFtiReceipt, Assoc9411ThaFtiReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CitationEvidence.Props = keyof CitationEvidence.Props,
-  > = $Osdk.Instance<CitationEvidence, OPTIONS, K>;
+    K extends keyof Assoc9411ThaFtiReceipt.Props = keyof Assoc9411ThaFtiReceipt.Props,
+  > = $Osdk.Instance<Assoc9411ThaFtiReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CitationEvidence.Props = keyof CitationEvidence.Props,
+    K extends keyof Assoc9411ThaFtiReceipt.Props = keyof Assoc9411ThaFtiReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CitationEvidence extends $ObjectTypeDefinition {
+export interface Assoc9411ThaFtiReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CitationEvidence';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Assoc9411ThaFtiReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CitationEvidence.ObjectSet;
-    props: CitationEvidence.Props;
-    linksType: CitationEvidence.Links;
-    strictProps: CitationEvidence.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CitationEvidence';
-    description: 'A sourced citation record linking a regulatory rule or association fact to an authoritative reference.';
-    displayName: 'Citation Evidence';
+    objectSet: Assoc9411ThaFtiReceipt.ObjectSet;
+    props: Assoc9411ThaFtiReceipt.Props;
+    linksType: Assoc9411ThaFtiReceipt.Links;
+    strictProps: Assoc9411ThaFtiReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc9411ThaFtiReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-9411-THA-FTI.';
+    displayName: 'ASSOC-9411-THA-FTI Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface CitationEvidence extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      citedRule: $ObjectMetadata.Link<RegulatoryRule, false>;
+      schemeEntry: $ObjectMetadata.Link<Assoc9411ThaFtiSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface CitationEvidence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,21 +205,39 @@ export interface CitationEvidence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RetrievalDate'
+       *   display name: 'OntologyVerificationState'
        */
-      retrievalDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceDomain'
+       *   display name: 'ReceiptId'
        */
-      sourceDomain: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceUrl'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,25 +253,25 @@ export interface CitationEvidence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerificationStatus'
+       *   display name: 'VerifiedAt'
        */
-      verificationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CitationEvidence';
+    rid: 'ri.Assoc9411ThaFtiReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CitationEvidence = {
+export const Assoc9411ThaFtiReceipt = {
   type: 'object',
-  apiName: 'CitationEvidence',
+  apiName: 'Assoc9411ThaFtiReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CitationEvidence',
+    rid: 'ri.Assoc9411ThaFtiReceipt',
   },
-} satisfies CitationEvidence & { internalDoNotUseMetadata: { rid: string } } as CitationEvidence;
+} satisfies Assoc9411ThaFtiReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc9411ThaFtiReceipt;
